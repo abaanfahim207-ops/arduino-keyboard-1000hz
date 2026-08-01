@@ -19,7 +19,7 @@ jobs:
           git clone https://github.com/abcminiuser/lufa.git ../LUFA
 
       - name: Build Firmware
-        run: make LUFA_PATH=../LUFA/LUFA
+        run: make LUFA_PATH=../LUFA
 
       - name: Upload Hex Artifact
         uses: actions/upload-artifact@v4
