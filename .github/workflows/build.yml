@@ -1,0 +1,28 @@
+name: Build 1000Hz Keyboard Firmware
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install AVR Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc make git
+
+      - name: Clone LUFA
+        run: |
+          git clone https://github.com/abcminiuser/lufa.git ../LUFA
+
+      - name: Build Firmware
+        run: make LUFA_PATH=../LUFA/LUFA
+
+      - name: Upload Hex Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arduino-keyboard-1000Hz-hex
+          path: "*.hex"
