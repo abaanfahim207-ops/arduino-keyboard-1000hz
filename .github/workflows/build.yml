@@ -14,15 +14,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y gcc-avr avr-libc make git
 
-      - name: Clone LUFA
+      - name: Clone LUFA with Submodules
         run: |
-          git clone https://github.com/abcminiuser/lufa.git ../LUFA
+          git clone --recursive https://github.com/abcminiuser/lufa.git ../LUFA
 
       - name: Build Firmware
-        run: make LUFA_PATH=../LUFA
-
-      - name: Upload Hex Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Arduino-keyboard-1000Hz-hex
-          path: "*.hex"
+        run: make LUFA_PATH=../LUFA/LUFA
